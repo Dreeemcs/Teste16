@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SearchAnswer App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="app-container">
+      <h1>SearchAnswer App</h1>
+      <p class="subtitle">Pesquise uma pergunta e receba um resumo com fontes da web.</p>
+
+      <section class="search-box">
+        <label for="query" class="sr-only">Sua pergunta</label>
+        <input
+          id="query"
+          type="text"
+          placeholder="Ex.: O que é computação em nuvem?"
+          autocomplete="off"
+        />
+        <button id="search-btn" type="button">Pesquisar</button>
+      </section>
+
+      <p id="loading" class="loading hidden">Carregando...</p>
+
+      <section id="result-card" class="result-card hidden" aria-live="polite">
+        <h2>Pergunta</h2>
+        <p id="question-text"></p>
+
+        <h2>Resumo</h2>
+        <p id="summary-text"></p>
+
+        <h2>Fontes</h2>
+        <ul id="sources-list"></ul>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
